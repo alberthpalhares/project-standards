@@ -6,7 +6,8 @@
 > meses. Antes de sugerir, confira o que o harness oferece hoje (menu de modelos, `/model`,
 > documentacao). Se o modelo citado aqui nao existir mais, use a **regra geral** do fim
 > deste arquivo e avise o usuario que a tabela precisa de atualizacao.
-> Ultima revisao desta tabela: 10/2026.
+> Ultima revisao desta tabela: 10/2026. Fonte dos niveis do Codex: referencia oficial de
+> configuracao (`learn.chatgpt.com/docs/config-file/config-reference`, `model_reasoning_effort`).
 
 ---
 
@@ -31,8 +32,19 @@ Sonnet 5.5 `claude-sonnet-5-5` · Haiku 4.5 `claude-haiku-4-5-20251001`.
 | Harness | Effort disponivel |
 |---------|-------------------|
 | Claude Code | `low` · `medium` · `high` · `xhigh` · `max` (+ modos **Fast** `/fast` e **Ultracode** — custo de token irrestrito) |
-| Codex | `low` · `medium` · `high` |
+| Codex | `low` · `medium` · `high` · `xhigh` · `max` · `ultra` — **cada modelo anuncia o subconjunto que aceita**; modelos anteriores tambem aceitavam `minimal`. Padrao: `medium` |
 | Outros (Antigravity, Cursor, Gemini CLI) | Use o seletor de modelo do harness; se nao houver effort, sugira so o modelo |
+
+**Codex — como trocar** (`model_reasoning_effort` no `~/.codex/config.toml`):
+- Permanente: `model_reasoning_effort = "high"` no `config.toml` (ou num `[profiles.<nome>]`).
+- So uma execucao: `codex -c model_reasoning_effort="xhigh"`.
+- No meio da sessao: `/model` (escolhe modelo e effort).
+- **Planejar ≠ executar no proprio Codex**: `plan_mode_reasoning_effort` define um effort so
+  para o modo de planejamento (ex.: `xhigh` para planejar, `medium` para executar) — aplica o
+  principio acima sem trocar de modelo.
+
+Antes de sugerir um nivel do Codex, confira se o modelo escolhido o anuncia (`/model` mostra);
+pedir um nivel que o modelo nao tem falha ou cai no padrao.
 
 ---
 
@@ -66,7 +78,8 @@ Sonnet 5.5 `claude-sonnet-5-5` · Haiku 4.5 `claude-haiku-4-5-20251001`.
 
 Quanto mais **complexo, arriscado ou irreversivel**, mais forte o modelo e maior o effort.
 Quanto mais **mecanico ou repetitivo**, mais barato e rapido. Reserve `xhigh`/`max`/Ultracode
-para raciocinio critico ou irrecuperavel. Sempre ofereca a alternativa economica junto.
+para raciocinio critico ou irrecuperavel (no Codex, `xhigh`/`max`/`ultra`, conforme o modelo).
+Sempre ofereca a alternativa economica junto.
 
 ---
 
