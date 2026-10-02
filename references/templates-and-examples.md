@@ -78,32 +78,117 @@ ENTAO [comportamento esperado no limite]
 
 ---
 
+## Template de STATUS.md
+
+```markdown
+# STATUS — Estado Atual do Projeto
+
+> Leia este arquivo ANTES de qualquer acao para saber onde retomar.
+> Atualize ao final de cada sessao de trabalho.
+> Limite: ~100 linhas. Se passar, mova o "Concluido" antigo para CHANGELOG.md.
+
+## Visao Geral
+- Projeto: [nome]
+- Tier: T[X]
+- Ultima atualizacao: [data]
+- Status: [em andamento / pausado / concluido]
+
+## Concluido
+- [x] [pedaco/tarefa] — [data]
+
+## Em andamento
+- [~] [pedaco/tarefa] — [progresso]
+
+## Falta fazer (proximos passos)
+- [ ] [pedaco/tarefa] — [dependencias]
+
+## Onde retomar
+[1-2 frases: arquivo/pedaco exato + primeiro passo concreto]
+```
+
+---
+
+## Template de DEBITO_TECNICO.md
+
+```markdown
+# Debito Tecnico
+
+> Coisas que nao foram possiveis de implementar/executar agora.
+> Revise antes de comecar features relacionadas.
+> Limite: ~50 linhas. Item resolvido = REMOVA a linha (a resolucao vai para CHANGELOG.md).
+
+| ID | Item | Motivo | Impacto | Prioridade | Quando rever |
+|----|------|--------|---------|------------|--------------|
+| DT-01 | [o que ficou pendente] | [por que nao foi feito] | [o que quebra/custa] | Alta/Media/Baixa | [gatilho ou data] |
+```
+
+---
+
+## Template de IDEIAS.md
+
+```markdown
+# Ideias
+
+> Ideias surgidas durante o desenvolvimento.
+> NAO implementar imediatamente: analisar e estimar antes.
+> Limite: ~50 linhas. Ideia aprovada vira pedaco no plano; descartada = REMOVA.
+
+| ID | Ideia | Contexto | Analise (custo x beneficio) | Previsao de implementacao | Status |
+|----|-------|----------|-----------------------------|---------------------------|--------|
+| ID-01 | [ideia] | [quando/por que surgiu] | [impacto esperado] | [curto/medio/longo prazo ou 'descartar'] | [nova / em analise / aprovada / descartada] |
+```
+
+---
+
+## Template de Prompt PDD
+
+```markdown
+# Prompt: [Nome do Pedaco]
+
+> Prompt de geracao versionado junto ao pedaco (PDD).
+
+## Objetivo
+[o que este prompt deve gerar, em 1 frase]
+
+## Contexto (artefatos de entrada)
+- Spec: /specs/[nome].md
+- Glossario: [termos relevantes]
+- Pedacos anteriores: [dependencias]
+
+## Modelo + effort usados
+- Modelo: [ex.: Claude Opus 5.5]
+- Effort: [ex.: high]
+
+## Criterio de parada
+- [ex.: testes verdes em __tests__ e aprovacao humana]
+```
+
+---
+
+## Template de CHANGELOG.md
+
+```markdown
+# Changelog
+
+> Ordem reversa (mais recente no topo). Arquive entradas > 6 meses em CHANGELOG-YYYY.md.
+
+## [Unreleased]
+### Adicionado
+### Alterado
+### Corrigido
+
+## [0.1.0] — [data]
+- [mudanca resumida] ([ref])
+```
+
+---
+
 ## Exemplo Real: Decomposicao de Monolito
 
 ### Antes: `FinanceiroPage.js` (900 linhas)
 
 ```javascript
-// ❌ Monolito — tudo junto
-export default function FinanceiroPage() {
-  const [transactions, setTransactions] = useState([]);
-  const [accounts, setAccounts] = useState([]);
-  const [period, setPeriod] = useState('month');
-  const [tab, setTab] = useState('overview');
-  // ... +30 useStates
-  // ... +10 useEffects
-  // ... +15 handlers
-  // ... 500 linhas de JSX
-
-  const calculateDRE = (items) => {
-    // 80 linhas de logica contabil
-  };
-
-  return (
-    <div>
-      {/* 400 linhas de UI com condicoes aninhadas */}
-    </div>
-  );
-}
+// ❌ Monolito: useState x15, useEffect x10, handlers x15, 500 linhas de JSX, logica contabil inline
 ```
 
 ### Depois: Arquitetura Limpa
@@ -154,35 +239,12 @@ export default function FinanceiroPage() {
 export function calculateGrossProfit(revenue, costs) {
   return revenue - costs;
 }
-
-export function calculateEBITDA(grossProfit, operatingExpenses) {
-  return grossProfit - operatingExpenses;
-}
-
-export function calculateNetProfit(ebitda, taxes, depreciation) {
-  return ebitda - taxes - depreciation;
-}
 ```
 
 ```javascript
 // ✅ Teste unitario — dreUtils.test.js
-import { describe, it, expect } from 'vitest';
-import { calculateGrossProfit, calculateEBITDA } from '../dreUtils';
-
-describe('dreUtils', () => {
-  describe('calculateGrossProfit', () => {
-    it('deve retornar receita menos custos', () => {
-      expect(calculateGrossProfit(10000, 3000)).toBe(7000);
-    });
-
-    it('deve retornar negativo quando custos excedem receita', () => {
-      expect(calculateGrossProfit(1000, 5000)).toBe(-4000);
-    });
-
-    it('deve lidar com valores zero', () => {
-      expect(calculateGrossProfit(0, 0)).toBe(0);
-    });
-  });
+it('receita menos custos', () => {
+  expect(calculateGrossProfit(10000, 3000)).toBe(7000);
 });
 ```
 

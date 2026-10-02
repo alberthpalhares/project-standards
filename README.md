@@ -19,7 +19,7 @@ graph TD
     C -->|T0| D[Documento / Relatório - Sem Código]
     C -->|T1| E[Script / Automação - TDD Direto]
     C -->|T2| F[Projeto Pequeno - Specs Leves + TDD]
-    C -->|T3| G[SaaS / Projeto Médio - SDD + BDD + TDD]
+    C -->|T3| G[SaaS / Projeto Médio - DDD + SDD + BDD + TDD]
     C -->|T4| H[Sistema Complexo - DDD + SDD + BDD + TDD + PDD]
 ```
 
@@ -36,7 +36,16 @@ A skill aplica **cerimônia proporcional**: evita burocracia em scripts simples 
 | Especificações (`/specs/`) | ❌ | ❌ | ⚡ Inline | ✅ | ✅ |
 | Cenários BDD (`Given/When/Then`) | ❌ | ❌ | ❌ | ✅ UI | ✅ Geral |
 | Ciclo TDD (`RED → GREEN → REFACTOR`) | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Limite por arquivo (150/200 linhas) | ❌ | ⚡ 200 | ✅ 150/200 | ✅ 150/200 | ✅ 150/200 |
+| Limite por arquivo (view 150 / demais 200 / teste 300) | ❌ | ⚡ 200 | ✅ | ✅ | ✅ |
+| Prompts como artefatos (PDD) | ❌ | ❌ | ❌ | ⚡ | ✅ |
+| `STATUS.md` (estado do projeto) | ❌ | ⚡ | ✅ | ✅ | ✅ |
+| `DEBITO_TECNICO.md` (pendências) | ❌ | ⚡ | ✅ | ✅ | ✅ |
+| `IDEIAS.md` (ideias futuras) | ❌ | ⚡ | ✅ | ✅ | ✅ |
+| `CHANGELOG.md` | ❌ | ❌ | ⚡ | ✅ | ✅ |
+| Decomposição de monólitos | ❌ | ❌ | ⚡ | ✅ | ✅ |
+| Aprovação humana entre etapas | ❌ | ❌ | ⚡ | ✅ Spec+BDD | ✅ Cada |
+
+> A matriz oficial e completa vive em `SKILL.md` — esta é uma síntese.
 
 ---
 
@@ -45,6 +54,8 @@ A skill aplica **cerimônia proporcional**: evita burocracia em scripts simples 
 - **Módulos Isolados:** A IA lê e edita apenas a pasta do domínio afetado, sem precisar carregar a base inteira no contexto.
 - **Arquivos Leves:** Decomposição obrigatória em componentes/utils de no máximo 150–200 linhas.
 - **Zero Regressão:** Validação automatizada por testes antes de considerar qualquer tarefa concluída.
+- **Memória de Continuidade:** `STATUS.md`, `DEBITO_TECNICO.md` e `IDEIAS.md` registram o estado, as pendências e as ideias do projeto, com limites de tamanho para não inflar o contexto a cada retomada.
+- **Roteamento de Modelo:** a skill sugere modelo + effort real por harness (ex.: **Opus 5.5 · high** ou **Sonnet 5.5 · medium**) para equilibrar qualidade de execução e economia de tokens.
 
 ---
 
@@ -55,7 +66,7 @@ project-standards/
 ├── SKILL.md                          # Instruções principais da skill
 ├── README.md                         # Documentação do repositório
 └── references/
-    └── templates-and-examples.md     # Templates de Spec, BDD, Glossário e exemplos reais
+    └── templates-and-examples.md     # Templates de Spec, BDD, Glossário, STATUS, Débito e Ideias
 ```
 
 ---
